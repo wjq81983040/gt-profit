@@ -151,10 +151,12 @@ if st.button("✅ 添加订单到台账") and sell_jpy>0:
 st.divider()
 st.subheader("📋 交易台账")
 df_all = pd.DataFrame(ledger)
+df_display = pd.DataFrame(columns=["游戏"])
 
 if not df_all.empty:
     df_display = df_all.copy()
     df_display.insert(0, "序号", list(range(1, len(df_display)+1)))
+
 # 读取游戏列表，增加空表、列不存在、空值保护
 if df_display is not None and not df_display.empty and "游戏" in df_display.columns:
     game_list = sorted(df_display["游戏"].dropna().unique().tolist())
@@ -162,16 +164,9 @@ else:
     game_list = []
 all_games = ["全部游戏"] + game_list
 
-# 游戏列表处理
-if df_display is not None and not df_display.empty and "游戏" in df_display.columns:
-    game_list = sorted(df_display["游戏"].dropna().unique().tolist())
-else:
-    game_list = []
-all_games = ["全部游戏"] + game_list
-
-# ↓ 这一行必须和上面 if 同一级，不要多空格！
 select_game = st.selectbox("🔍 筛选游戏", all_games)
 
+if not df_all.empty:
     if select_game != "全部游戏":
         df_filter = df_display[df_display["游戏"] == select_game].copy()
     else:
