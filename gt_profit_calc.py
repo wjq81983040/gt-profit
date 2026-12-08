@@ -162,7 +162,16 @@ else:
     game_list = []
 all_games = ["全部游戏"] + game_list
 
-    select_game = st.selectbox("🔍 筛选游戏", all_games)
+# 游戏列表处理
+if df_display is not None and not df_display.empty and "游戏" in df_display.columns:
+    game_list = sorted(df_display["游戏"].dropna().unique().tolist())
+else:
+    game_list = []
+all_games = ["全部游戏"] + game_list
+
+# ↓ 这一行必须和上面 if 同一级，不要多空格！
+select_game = st.selectbox("🔍 筛选游戏", all_games)
+
     if select_game != "全部游戏":
         df_filter = df_display[df_display["游戏"] == select_game].copy()
     else:
